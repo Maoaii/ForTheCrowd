@@ -1,0 +1,268 @@
+[gd_scene format=3 uid="uid://b8kfw47atxexi"]
+
+[ext_resource type="Script" uid="uid://ca1s7y8kvtjlj" path="res://Entities/Enemies/EnemyBase.cs" id="1_2i38w"]
+[ext_resource type="Script" uid="uid://bhgfrxlfb80md" path="res://Entities/Components/CarPhysicsComponent.cs" id="1_fvpbr"]
+[ext_resource type="Script" uid="uid://drp44k1nt7fql" path="res://Entities/Player/Config/DriftConfig.cs" id="3_44h0j"]
+[ext_resource type="Resource" uid="uid://1ulxorer5vkx" path="res://Entities/Enemies/Rammer/Configs/rammer.movement.tres" id="3_fvpbr"]
+[ext_resource type="Script" uid="uid://cg3g858qg662l" path="res://Systems/Blackboard/BlackboardComponent.cs" id="4_lvv24"]
+[ext_resource type="Script" uid="uid://k7hp4ufs8p3s" path="res://Entities/Player/Components/PlayerVFXComponent.cs" id="6_xrbwj"]
+[ext_resource type="Script" uid="uid://dkqyr0dole0lp" path="res://Entities/Components/HealthComponent.cs" id="7_ju1g3"]
+[ext_resource type="Script" uid="uid://bd455ahs64cde" path="res://Entities/Player/Config/BoostConfig.cs" id="8_44h0j"]
+[ext_resource type="Script" uid="uid://dg6cl2rbd23yw" path="res://Entities/Player/Components/TireMarks.cs" id="8_lmco8"]
+[ext_resource type="Script" uid="uid://c3yk5plda65ol" path="res://Entities/Player/Config/TireMarkConfig.cs" id="9_acnbi"]
+[ext_resource type="Material" uid="uid://5i3olf4x6yqd" path="res://Entities/Player/Assets/landing_dust_particles.tres" id="10_t480q"]
+[ext_resource type="QuadMesh" uid="uid://bwyevkeub83kw" path="res://Entities/Assets/dust_material_quad.tres" id="11_nsn2o"]
+[ext_resource type="PackedScene" uid="uid://cq6rrc1io56ec" path="res://Entities/Components/shadow_decal.tscn" id="12_mk1l4"]
+[ext_resource type="Script" uid="uid://b7ebpohlpxfto" path="res://Entities/Components/HurtBox.cs" id="13_gx7d8"]
+[ext_resource type="Script" uid="uid://d153dmc287hfj" path="res://Entities/Components/HitBox.cs" id="14_5qeq2"]
+[ext_resource type="Script" uid="uid://d0731pu7eg8ih" path="res://Entities/Enemies/Rammer/RammerAIInputComponent.cs" id="15_fvpbr"]
+[ext_resource type="Script" uid="uid://b061b0ftes16v" path="res://Entities/Enemies/EnemyWeaponManager.cs" id="15_kuuys"]
+[ext_resource type="Script" uid="uid://bnai5q2few736" path="res://Entities/Components/AimingSystem/ClosestTargetAutoAimer.cs" id="16_1n0m3"]
+[ext_resource type="Script" uid="uid://7e1w2abt42wl" path="res://Entities/Player/Components/BoostComponent.cs" id="16_2i38w"]
+[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Player/Weapons/WeaponSlot.cs" id="18_yoxsp"]
+[ext_resource type="PackedScene" uid="uid://p0li7py650uw" path="res://Entities/Components/blood_decal.tscn" id="19_tlhx2"]
+[ext_resource type="Material" uid="uid://dhkhaa1a4hudu" path="res://Entities/Assets/blood_material.tres" id="20_weak6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aw0s5"]
+albedo_color = Color(0, 0.8, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_8flmq"]
+material = SubResource("StandardMaterial3D_aw0s5")
+size = Vector3(1.4160156, 1.2879639, 1.8822632)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_bcjjv"]
+radius = 0.71647877
+
+[sub_resource type="Resource" id="Resource_x6odu"]
+script = ExtResource("3_44h0j")
+MinDriftSpeed = 45.0
+LowGripRate = 4.0
+MaxSlipAngleDegrees = 70.0
+
+[sub_resource type="Curve" id="Curve_44h0j"]
+_data = [Vector2(0, 0), 0.0, 1.4, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_count = 2
+
+[sub_resource type="Resource" id="Resource_lvv24"]
+script = ExtResource("8_44h0j")
+BoostFuel = 100000.0
+BoostAttackTime = 0.25
+RampCurve = SubResource("Curve_44h0j")
+
+[sub_resource type="Resource" id="Resource_5sqt7"]
+script = ExtResource("9_acnbi")
+
+[sub_resource type="Resource" id="Resource_t2svl"]
+script = ExtResource("9_acnbi")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_fj547"]
+radius = 0.834
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_xinby"]
+radius = 0.709
+
+[sub_resource type="Resource" id="Resource_vwckc"]
+script = ExtResource("16_1n0m3")
+AimRange = 100.0
+TargetLayers = 2
+metadata/_custom_type_script = "uid://bnai5q2few736"
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8pjrt"]
+direction = Vector3(0, 1, 0)
+spread = 90.0
+initial_velocity_min = 5.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, -19.6, 0)
+scale_min = 0.099999994
+scale_max = 0.59999996
+
+[sub_resource type="QuadMesh" id="QuadMesh_3wqt3"]
+material = ExtResource("20_weak6")
+
+[node name="Rammer" type="CharacterBody3D" unique_id=1772573999 node_paths=PackedStringArray("HealthComponent", "HurtBox", "_bloodParticles", "_bloodDecal")]
+script = ExtResource("1_2i38w")
+HealthComponent = NodePath("Components/HealthComponent")
+HurtBox = NodePath("Components/HurtBox")
+_bloodParticles = NodePath("BloodParticles")
+_bloodDecal = NodePath("BloodDecal")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1359587259]
+mesh = SubResource("BoxMesh_8flmq")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1221254746]
+shape = SubResource("SphereShape3D_bcjjv")
+
+[node name="Components" type="Node3D" parent="." unique_id=1695243422]
+
+[node name="CarPhysicsComponent" type="Node" parent="Components" unique_id=107164237 node_paths=PackedStringArray("Blackboard", "Body")]
+script = ExtResource("1_fvpbr")
+Blackboard = NodePath("../BlackboardComponent")
+Body = NodePath("../..")
+MovementConfig = ExtResource("3_fvpbr")
+DriftConfig = SubResource("Resource_x6odu")
+metadata/_custom_type_script = "uid://bhgfrxlfb80md"
+
+[node name="BlackboardComponent" type="Node" parent="Components" unique_id=1309021658 node_paths=PackedStringArray("Owner")]
+script = ExtResource("4_lvv24")
+Owner = NodePath("../..")
+metadata/_custom_type_script = "uid://cg3g858qg662l"
+
+[node name="RammerAIInputComponent" type="Node" parent="Components" unique_id=1340627115 node_paths=PackedStringArray("Blackboard", "Owner")]
+script = ExtResource("15_fvpbr")
+Blackboard = NodePath("../BlackboardComponent")
+Owner = NodePath("../..")
+MovementConfig = ExtResource("3_fvpbr")
+MinFollowRange = 35.0
+MaxFollowRange = 50.0
+SeekReachedSensitivity = 5.0
+SpeedSlowdownMinRatio = 1.0
+SeekMaxLifetime = 20000.0
+AttackFromFrontAngleRange = 1.5707963267948966
+ChargeReachedSensitivity = 5.0
+ChargeTime = 5.0
+ChargeOvershoot = 10.0
+metadata/_custom_type_script = "uid://d0731pu7eg8ih"
+
+[node name="BoostComponent" type="Node" parent="Components" unique_id=1109306189 node_paths=PackedStringArray("Blackboard")]
+script = ExtResource("16_2i38w")
+Blackboard = NodePath("../BlackboardComponent")
+Config = SubResource("Resource_lvv24")
+metadata/_custom_type_script = "uid://7e1w2abt42wl"
+
+[node name="PlayerVFXComponent" type="Node" parent="Components" unique_id=1532484405 node_paths=PackedStringArray("Blackboard", "LandDustFL", "LandDustFR", "LandDustRL", "LandDustRR", "DriftDustRL", "DriftDustRR")]
+script = ExtResource("6_xrbwj")
+Blackboard = NodePath("../BlackboardComponent")
+LandDustFL = NodePath("../VFX/LandingDustFL")
+LandDustFR = NodePath("../VFX/LandingDustFR")
+LandDustRL = NodePath("../VFX/LandingDustRL")
+LandDustRR = NodePath("../VFX/LandingDustRR")
+DriftDustRL = NodePath("../VFX/DriftDustRL")
+DriftDustRR = NodePath("../VFX/DriftDustRR")
+
+[node name="HealthComponent" type="Node" parent="Components" unique_id=2029739815]
+script = ExtResource("7_ju1g3")
+MaxHealth = 700
+metadata/_custom_type_script = "uid://dkqyr0dole0lp"
+
+[node name="TireMarks" type="Node3D" parent="Components" unique_id=1937758910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5912218, -0.9973613)
+
+[node name="TireMarksL" type="Node3D" parent="Components/TireMarks" unique_id=359570837 node_paths=PackedStringArray("Blackboard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.7323301, 0, 0.3175652)
+script = ExtResource("8_lmco8")
+Blackboard = NodePath("../../BlackboardComponent")
+Config = SubResource("Resource_5sqt7")
+GroundOffset = 0.3
+TextureWorldLength = 1.0
+
+[node name="TireMarksR" type="Node3D" parent="Components/TireMarks" unique_id=374383409 node_paths=PackedStringArray("Blackboard")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.596, 0, 0.318)
+script = ExtResource("8_lmco8")
+Blackboard = NodePath("../../BlackboardComponent")
+Config = SubResource("Resource_t2svl")
+GroundOffset = 0.3
+
+[node name="VFX" type="Node3D" parent="Components" unique_id=1223969354]
+
+[node name="LandingDustFL" type="GPUParticles3D" parent="Components/VFX" unique_id=1904486208]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -0.7655983, -0.75221705)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("10_t480q")
+draw_pass_1 = ExtResource("11_nsn2o")
+
+[node name="LandingDustFR" type="GPUParticles3D" parent="Components/VFX" unique_id=656615108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, -0.766, -0.8032799)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("10_t480q")
+draw_pass_1 = ExtResource("11_nsn2o")
+
+[node name="LandingDustRL" type="GPUParticles3D" parent="Components/VFX" unique_id=551520800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -0.766, 0.78292966)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("10_t480q")
+draw_pass_1 = ExtResource("11_nsn2o")
+
+[node name="LandingDustRR" type="GPUParticles3D" parent="Components/VFX" unique_id=188899085]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, -0.766, 0.78962636)
+emitting = false
+one_shot = true
+explosiveness = 1.0
+process_material = ExtResource("10_t480q")
+draw_pass_1 = ExtResource("11_nsn2o")
+
+[node name="DriftDustRL" type="GPUParticles3D" parent="Components/VFX" unique_id=1452442945]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, -0.766, 0.7881315)
+emitting = false
+amount = 64
+lifetime = 2.0
+process_material = ExtResource("10_t480q")
+draw_pass_1 = ExtResource("11_nsn2o")
+
+[node name="DriftDustRR" type="GPUParticles3D" parent="Components/VFX" unique_id=1047783678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, -0.766, 0.850827)
+emitting = false
+amount = 64
+lifetime = 2.0
+process_material = ExtResource("10_t480q")
+draw_pass_1 = ExtResource("11_nsn2o")
+
+[node name="ShadowDecal" parent="Components" unique_id=721473518 instance=ExtResource("12_mk1l4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5.1777735, 0.73114014)
+size = Vector3(3, 13.014756, 3.0738525)
+
+[node name="HurtBox" type="Area3D" parent="Components" unique_id=772190280 node_paths=PackedStringArray("Owner")]
+collision_layer = 4
+collision_mask = 8
+script = ExtResource("13_gx7d8")
+Owner = NodePath("../..")
+metadata/_custom_type_script = "uid://b7ebpohlpxfto"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HurtBox" unique_id=385370641]
+shape = SubResource("SphereShape3D_fj547")
+debug_color = Color(0.99826473, 0, 0.11424192, 0.41960785)
+
+[node name="HitBox" type="Area3D" parent="Components" unique_id=891333582]
+collision_layer = 32
+collision_mask = 2
+script = ExtResource("14_5qeq2")
+Damage = 1
+metadata/_custom_type_script = "uid://d153dmc287hfj"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HitBox" unique_id=1751324568]
+shape = SubResource("SphereShape3D_xinby")
+debug_color = Color(5.7756904e-07, 0.6480701, 0.20179415, 0.41960785)
+
+[node name="EnemyWeaponManager" type="Node3D" parent="." unique_id=1996647219]
+script = ExtResource("15_kuuys")
+AimingProvider = SubResource("Resource_vwckc")
+WeaponConfigs = []
+metadata/_custom_type_script = "uid://b061b0ftes16v"
+
+[node name="Slot 1" type="Node3D" parent="EnemyWeaponManager" unique_id=484420421]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.572, 0.938, 0)
+script = ExtResource("18_yoxsp")
+
+[node name="Slot 2" type="Node3D" parent="EnemyWeaponManager" unique_id=32231748]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.572, 0.938, 0)
+script = ExtResource("18_yoxsp")
+
+[node name="BloodDecal" parent="." unique_id=621376739 instance=ExtResource("19_tlhx2")]
+size = Vector3(3, 5, 3)
+
+[node name="BloodParticles" type="GPUParticles3D" parent="." unique_id=2112762253]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+layers = 2
+emitting = false
+amount = 16
+one_shot = true
+explosiveness = 1.0
+trail_enabled = true
+process_material = SubResource("ParticleProcessMaterial_8pjrt")
+draw_pass_1 = SubResource("QuadMesh_3wqt3")

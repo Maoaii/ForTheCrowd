@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MovementConfig" format=3 uid="uid://1ulxorer5vkx"]
+
+[ext_resource type="Script" uid="uid://vhwvkgdttlwx" path="res://Entities/Player/Config/MovementConfig.cs" id="1_w8iej"]
+
+[resource]
+script = ExtResource("1_w8iej")
+MaxSpeedForward = 65.0
+GravityForce = 49.05
+MaxSteerAngleDegrees = 70.0
+HighSpeedSteerScale = 0.4
+BoostAccelerationMult = 6.0
+BoostGripMult = 0.7

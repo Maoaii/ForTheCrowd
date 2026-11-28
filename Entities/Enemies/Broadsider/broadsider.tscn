@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://jkys6gjecib5"]
 
-[ext_resource type="Script" uid="uid://bs1cg4mx781hg" path="res://Entities/Enemies/Broadsider/Broadsider.cs" id="1_u71q5"]
+[ext_resource type="Script" uid="uid://ca1s7y8kvtjlj" path="res://Entities/Enemies/EnemyBase.cs" id="1_s6vmy"]
 [ext_resource type="Script" uid="uid://bhgfrxlfb80md" path="res://Entities/Components/CarPhysicsComponent.cs" id="2_ng5e8"]
 [ext_resource type="Script" uid="uid://vhwvkgdttlwx" path="res://Entities/Player/Config/MovementConfig.cs" id="3_6dx7d"]
 [ext_resource type="Script" uid="uid://drp44k1nt7fql" path="res://Entities/Player/Config/DriftConfig.cs" id="4_cdqr2"]
 [ext_resource type="Script" uid="uid://cg3g858qg662l" path="res://Systems/Blackboard/BlackboardComponent.cs" id="5_54j2j"]
-[ext_resource type="Script" uid="uid://dkp7k1fq2wpln" path="res://Entities/Enemies/Components/BroadsiderAIInputComponent.cs" id="6_u71q5"]
+[ext_resource type="Script" uid="uid://dkp7k1fq2wpln" path="res://Entities/Enemies/Broadsider/BroadsiderAIInputComponent.cs" id="6_u71q5"]
 [ext_resource type="Script" uid="uid://k7hp4ufs8p3s" path="res://Entities/Player/Components/PlayerVFXComponent.cs" id="7_l4pla"]
 [ext_resource type="Script" uid="uid://dkqyr0dole0lp" path="res://Entities/Components/HealthComponent.cs" id="8_kr6t0"]
 [ext_resource type="Script" uid="uid://dg6cl2rbd23yw" path="res://Entities/Player/Components/TireMarks.cs" id="9_2n8tg"]
@@ -22,11 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://p0li7py650uw" path="res://Entities/Components/blood_decal.tscn" id="28_expds"]
 [ext_resource type="Material" uid="uid://dhkhaa1a4hudu" path="res://Entities/Assets/blood_material.tres" id="29_qssi7"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aw0s5"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fifhq"]
 albedo_color = Color(0, 0.8, 0.2, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_fckf7"]
-material = SubResource("StandardMaterial3D_aw0s5")
+material = SubResource("StandardMaterial3D_fifhq")
 size = Vector3(1.4160156, 1.2879639, 1.8822632)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_aw0s5"]
@@ -79,7 +79,7 @@ material = ExtResource("29_qssi7")
 
 [node name="Broadsider" type="CharacterBody3D" unique_id=1191236731 node_paths=PackedStringArray("HealthComponent", "HurtBox", "_bloodParticles", "_bloodDecal")]
 velocity = Vector3(0, -1719.2112, 0)
-script = ExtResource("1_u71q5")
+script = ExtResource("1_s6vmy")
 HealthComponent = NodePath("Components/HealthComponent")
 HurtBox = NodePath("Components/HurtBox")
 _bloodParticles = NodePath("BloodParticles")
@@ -106,7 +106,7 @@ script = ExtResource("5_54j2j")
 Owner = NodePath("../..")
 metadata/_custom_type_script = "uid://cg3g858qg662l"
 
-[node name="AIInputComponent" type="Node" parent="Components" unique_id=362027234 node_paths=PackedStringArray("Blackboard", "Owner")]
+[node name="BroadsiderAIInputComponent" type="Node" parent="Components" unique_id=362027234 node_paths=PackedStringArray("Blackboard", "Owner")]
 script = ExtResource("6_u71q5")
 Blackboard = NodePath("../BlackboardComponent")
 Owner = NodePath("../..")

@@ -3,7 +3,7 @@ using CarGame.Utils.Debug;
 using Godot;
 using Godot.Collections;
 
-namespace CarGame.Entities.Components;
+namespace CarGame.Entities.Broadsider;
 
 [GlobalClass]
 public partial class BroadsiderAIInputComponent : Node
