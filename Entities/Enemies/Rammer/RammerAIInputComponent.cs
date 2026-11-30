@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using CarGame.Entities.Player;
 using CarGame.Systems.Blackboards;
 using CarGame.Utils.Debug;
@@ -26,18 +29,20 @@ public partial class RammerAIInputComponent : Node
 	[Export(PropertyHint.Range, "0,1,0.01,suffix:%")] public float SpeedSlowdownMinRatio;
 	[Export(PropertyHint.Range, "0,20000,1.0,suffix:ms")] public float SeekMaxLifetime;
 	[Export(PropertyHint.Range, "0,90,0.1,radians_as_degrees")] public float AttackFromFrontAngleRange;
+	[Export(PropertyHint.Range, "0,100,1,suffix:m")] public float ApproachDistance;
 	[Export(PropertyHint.Range, "0,50,0.1,suffix:m")] public float ChargeReachedSensitivity;
 	[Export(PropertyHint.Range, "0,100,0.1,suffix:s")] public float ChargeTime;
 	[Export(PropertyHint.Range, "0,20,0.1,suffix:m")] public float ChargeOvershoot;
 
-	private Vector2 _currentSeekOffset = Vector2.Zero;
+	private readonly Queue<Vector2> _seekOffsets = new();
 	private ulong seekPickedAtMsec;
 	private RammerStates _currentState;
 	private Timer _chargeTimer;
 
-	public Vector3 SeekPosition => Owner.Target.GlobalPosition + new Vector3(_currentSeekOffset.X, 0, _currentSeekOffset.Y);
+	public Vector3 CurrentSeekPosition => ToWorld(_seekOffsets.Peek());
 	public Vector3 ChargePosition;
 
+	private Vector3 ToWorld(Vector2 offset) => Owner.Target.GlobalPosition + new Vector3(_seekOffsets.Peek().X, 0, _seekOffsets.Peek().Y).Rotated(Vector3.Up, Owner.Target.GlobalRotation.Y);
 	public override void _Ready()
 	{
 		base._Ready();
@@ -74,16 +79,15 @@ public partial class RammerAIInputComponent : Node
 	private void TickState(out MovementInfo movementInfo)
 	{
 		movementInfo = default;
-		GD.Print(_currentState);
 		switch (_currentState)
 		{
 			case RammerStates.SEEKING:
-				UpdateSeekState();
+				TickSeekState();
 				CalculateSeekMovement(out movementInfo);
 				break;
 
 			case RammerStates.CHARGING:
-				UpdateChargeState();
+				TickChargeState();
 				CalculateChargeMovement(out movementInfo);
 				break;
 
@@ -92,36 +96,41 @@ public partial class RammerAIInputComponent : Node
 		}
 	}
 
-	private void UpdateSeekState()
+	private void TickSeekState()
 	{
 		ulong now = Time.GetTicksMsec();
-		bool hasSeekTarget = _currentSeekOffset != Vector2.Zero;
+		bool hasSeekTarget = _seekOffsets.Count > 0;
 		bool expired = SeekMaxLifetime > 0 && now - seekPickedAtMsec >= SeekMaxLifetime;
 
 		if (!hasSeekTarget || expired)
+		{
 			PickNewSeekTarget();
+			return;
+		}
 
-		UpdateSeekTargetPosition();
-
-		bool nearSeekTarget = hasSeekTarget && IsNearSeekTarget();
-		if (nearSeekTarget)
-			Charge();
+		if (IsNearSeekTarget())
+		{
+			bool hasMoreSeekTargets = _seekOffsets.Count > 1;
+			if (hasMoreSeekTargets)
+			{
+				_seekOffsets.Dequeue();
+			}
+			else
+			{
+				_seekOffsets.Clear();
+				Charge();
+			}
+		}
 	}
 
-	private void UpdateChargeState()
+	private void TickChargeState()
 	{
 		if (IsNearChargeTarget())
 			_currentState = RammerStates.SEEKING;
 	}
 
-	private void UpdateSeekTargetPosition()
-	{
-		// TODO: need to keep the same angle and distance considering the front of the target
-	}
-
 	private void Charge()
 	{
-		_currentSeekOffset = Vector2.Zero;
 		_currentState = RammerStates.CHARGING;
 
 		Vector3 targetVelocity = (Owner.Target as CharacterBody3D).Velocity;
@@ -143,18 +152,21 @@ public partial class RammerAIInputComponent : Node
 
 	private void PickNewSeekTarget()
 	{
+		_seekOffsets.Clear();
 		float distance = (float)GD.RandRange(MinFollowRange, MaxFollowRange);
 		float angle = (float)GD.RandRange(-AttackFromFrontAngleRange, AttackFromFrontAngleRange);
 
-		Vector2 flatFrontVector = new Vector2(-Owner.Target.GlobalBasis.Z.X, -Owner.Target.GlobalBasis.Z.Z);
+		Vector2 final = Vector2.Up.Rotated(angle) * distance;
+		Vector2 arrivalDirection = -final.Normalized();
 
-		_currentSeekOffset = flatFrontVector.Rotated(angle) * distance;
+		_seekOffsets.Enqueue(final - (arrivalDirection * ApproachDistance));
+		_seekOffsets.Enqueue(final);
 		seekPickedAtMsec = Time.GetTicksMsec();
 	}
 
 	private bool IsNearSeekTarget()
 	{
-		return Owner.GlobalPosition.DistanceTo(SeekPosition) < SeekReachedSensitivity;
+		return Owner.GlobalPosition.DistanceTo(CurrentSeekPosition) < SeekReachedSensitivity;
 	}
 	private bool IsNearChargeTarget()
 	{
@@ -165,7 +177,7 @@ public partial class RammerAIInputComponent : Node
 	{
 		movementInfo = new MovementInfo()
 		{
-			Direction = CalculateSeekDirection(SeekPosition),
+			Direction = CalculateSeekDirection(CurrentSeekPosition),
 			LimitSpeedFactor = CalculateSpeedLimitFactor(),
 			WantsJump = false,
 			WantsBoost = false
@@ -209,7 +221,7 @@ public partial class RammerAIInputComponent : Node
 		if (SlowdownRadius <= 0)
 			return 1f;
 
-		float distanceAhead = Owner.GlobalPosition.DistanceTo(SeekPosition);
+		float distanceAhead = Owner.GlobalPosition.DistanceTo(CurrentSeekPosition);
 		if (distanceAhead >= SlowdownRadius)
 			return 1f;
 
@@ -232,7 +244,17 @@ public partial class RammerAIInputComponent : Node
 		Vector3 targetPos = Owner.Target.GlobalPosition;
 
 		VectorRenderer.DrawBand(targetPos, MinFollowRange, MaxFollowRange, Colors.Green, dashed: true);
-		VectorRenderer.DrawDisc(_currentState == RammerStates.SEEKING ? SeekPosition : ChargePosition, SlowdownRadius, Colors.OrangeRed);
-		VectorRenderer.DrawDisc(_currentState == RammerStates.SEEKING ? SeekPosition : ChargePosition, _currentState == RammerStates.SEEKING ? SeekReachedSensitivity : ChargeReachedSensitivity, Colors.Red);
+
+		switch (_currentState)
+		{
+			case RammerStates.SEEKING:
+				VectorRenderer.DrawDisc(CurrentSeekPosition, SeekReachedSensitivity, _seekOffsets.Count > 1 ? Colors.Green : Colors.Orange);
+				break;
+			case RammerStates.CHARGING:
+				VectorRenderer.DrawDisc(ChargePosition, ChargeReachedSensitivity, Colors.Red);
+				break;
+			default:
+				break;
+		}
 	}
 }
