@@ -184,19 +184,20 @@ public partial class CarPhysicsComponent : Node
 		float steerTime = MovementConfig.SteerRate * Mathf.Lerp(1f, MovementConfig.BoostSteerTimeMult, blackboard.Kinematics.BoostIntensity);
 		float steerStep = MovementConfig.MaxSteerAngleDegrees / steerTime * dt;
 
+		float steerModifier = Mathf.Min(Mathf.Abs(blackboard.Input.MoveInput.X), 1f);
 		bool turningLeft = blackboard.Input.MoveInput.X < 0;
 		bool turningRight = blackboard.Input.MoveInput.X > 0;
 		if (turningLeft)
 		{
 			if (blackboard.Kinematics.SteerAngle < 0)
 				blackboard.Kinematics.SteerAngle = 0;
-			blackboard.Kinematics.SteerAngle = Mathf.MoveToward(blackboard.Kinematics.SteerAngle, steerLimit, steerStep);
+			blackboard.Kinematics.SteerAngle = Mathf.MoveToward(blackboard.Kinematics.SteerAngle, steerLimit * steerModifier, steerStep);
 		}
 		else if (turningRight)
 		{
 			if (blackboard.Kinematics.SteerAngle > 0)
 				blackboard.Kinematics.SteerAngle = 0;
-			blackboard.Kinematics.SteerAngle = Mathf.MoveToward(blackboard.Kinematics.SteerAngle, -steerLimit, steerStep);
+			blackboard.Kinematics.SteerAngle = Mathf.MoveToward(blackboard.Kinematics.SteerAngle, -steerLimit * steerModifier, steerStep);
 		}
 		else
 			blackboard.Kinematics.SteerAngle = 0;

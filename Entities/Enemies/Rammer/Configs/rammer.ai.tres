@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="RammerAIConfig" format=3 uid="uid://cbe5wkvjunjdg"]
+
+[ext_resource type="Script" uid="uid://bh8gp24v76iku" path="res://Entities/Enemies/Rammer/RammerAIConfig.cs" id="1_rmcfg"]
+
+[resource]
+script = ExtResource("1_rmcfg")
+MinFollowRange = 60.0
+MaxFollowRange = 80.0
+ChargeTriggerRange = 100.0
+ChargeConeAngle = 0.34906584
+LineUpMaxTime = 3.0
+ChargeOvershoot = 15.0

@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Player/Weapons/WeaponSlot.cs" id="18_yoxsp"]
 [ext_resource type="PackedScene" uid="uid://p0li7py650uw" path="res://Entities/Components/blood_decal.tscn" id="19_tlhx2"]
 [ext_resource type="Material" uid="uid://dhkhaa1a4hudu" path="res://Entities/Assets/blood_material.tres" id="20_weak6"]
+[ext_resource type="Resource" uid="uid://cbe5wkvjunjdg" path="res://Entities/Enemies/Rammer/Configs/rammer.ai.tres" id="21_rmcfg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aw0s5"]
 albedo_color = Color(0, 0.8, 0.2, 1)
@@ -113,16 +114,7 @@ script = ExtResource("15_fvpbr")
 Blackboard = NodePath("../BlackboardComponent")
 Owner = NodePath("../..")
 MovementConfig = ExtResource("3_fvpbr")
-MinFollowRange = 61.0
-MaxFollowRange = 77.0
-SeekReachedSensitivity = 5.0
-SpeedSlowdownMinRatio = 1.0
-SeekMaxLifetime = 20000.0
-AttackFromFrontAngleRange = 1.5707963267948966
-ApproachDistance = 60.0
-ChargeReachedSensitivity = 5.0
-ChargeTime = 5.0
-ChargeOvershoot = 10.0
+Config = ExtResource("21_rmcfg")
 metadata/_custom_type_script = "uid://d0731pu7eg8ih"
 
 [node name="BoostComponent" type="Node" parent="Components" unique_id=1109306189 node_paths=PackedStringArray("Blackboard")]
