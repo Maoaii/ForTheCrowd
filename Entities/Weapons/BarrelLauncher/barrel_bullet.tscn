@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1y6vo7sr2688"]
 
-[ext_resource type="Script" uid="uid://bhcg87mwomk" path="res://Entities/Player/Weapons/BulletBase.cs" id="1_bullet"]
+[ext_resource type="Script" uid="uid://bhcg87mwomk" path="res://Entities/Weapons/BulletBase.cs" id="1_bullet"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_epne6"]
 height = 1.0595703

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="LinearBallistics" format=3 uid="uid://dehikt4hxi6dr"]
 
-[ext_resource type="Script" uid="uid://bpvv2e7pts1uc" path="res://Entities/Player/Weapons/Ballistics/LinearBallistics.cs" id="1_sr5mj"]
+[ext_resource type="Script" uid="uid://bpvv2e7pts1uc" path="res://Entities/Weapons/Ballistics/LinearBallistics.cs" id="1_sr5mj"]
 
 [resource]
 script = ExtResource("1_sr5mj")

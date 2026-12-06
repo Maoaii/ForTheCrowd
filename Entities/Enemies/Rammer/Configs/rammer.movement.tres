@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_w8iej")
-MaxSpeedForward = 65.0
+MaxSpeedForward = 50.0
 GravityForce = 49.05
 MaxSteerAngleDegrees = 70.0
 HighSpeedSteerScale = 0.4

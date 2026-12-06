@@ -13,7 +13,7 @@ public partial class EnemyWeaponManager : WeaponManager
 	{
 		base._Ready();
 		for (int i = 0; i < WeaponConfigs.Count; i++)
-			_slots[i].Equip(WeaponConfigs[i]);
+			_slots[i].Equip(WeaponConfigs[i], Blackboard);
 	}
 
 	public override void _PhysicsProcess(double delta)
@@ -39,6 +39,6 @@ public partial class EnemyWeaponManager : WeaponManager
 		if (slot < 0 || slot >= _slots.Count)
 			throw new ArgumentOutOfRangeException(nameof(slot));
 
-		_slots[slot].Equip(config);
+		_slots[slot].Equip(config, Blackboard);
 	}
 }

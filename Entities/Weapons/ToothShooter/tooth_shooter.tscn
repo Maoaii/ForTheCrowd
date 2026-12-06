@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://drkrwjplhpn0h"]
 
-[ext_resource type="Script" uid="uid://b7tywwbfodjxf" path="res://Entities/Player/Weapons/ToothShooter/ToothShooter.cs" id="1_olm24"]
+[ext_resource type="Script" uid="uid://b7tywwbfodjxf" path="res://Entities/Weapons/ToothShooter/ToothShooter.cs" id="1_olm24"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_nlf5b"]
 

@@ -18,7 +18,7 @@
 [ext_resource type="Script" uid="uid://b061b0ftes16v" path="res://Entities/Enemies/EnemyWeaponManager.cs" id="16_6p15b"]
 [ext_resource type="Script" uid="uid://bnai5q2few736" path="res://Entities/Components/AimingSystem/ClosestTargetAutoAimer.cs" id="17_1vylf"]
 [ext_resource type="Resource" uid="uid://cl03174tmiycw" path="res://Entities/Enemies/Broadsider/Configs/broadsider.toothshooter.weapon.tres" id="18_s6vmy"]
-[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Player/Weapons/WeaponSlot.cs" id="27_0qhr6"]
+[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Weapons/WeaponSlot.cs" id="27_0qhr6"]
 [ext_resource type="PackedScene" uid="uid://p0li7py650uw" path="res://Entities/Components/blood_decal.tscn" id="28_expds"]
 [ext_resource type="Material" uid="uid://dhkhaa1a4hudu" path="res://Entities/Assets/blood_material.tres" id="29_qssi7"]
 

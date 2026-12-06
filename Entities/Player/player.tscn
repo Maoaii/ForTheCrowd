@@ -5,14 +5,14 @@
 [ext_resource type="Script" uid="uid://cg3g858qg662l" path="res://Systems/Blackboard/BlackboardComponent.cs" id="3_blackboard"]
 [ext_resource type="Script" uid="uid://upcwv1lan6pk" path="res://Entities/Player/Components/PlayerInputComponent.cs" id="4_input"]
 [ext_resource type="Script" uid="uid://bnai5q2few736" path="res://Entities/Components/AimingSystem/ClosestTargetAutoAimer.cs" id="4_l3oqu"]
-[ext_resource type="Resource" uid="uid://bahsyu085r078" path="res://Entities/Player/Weapons/BarrelLauncher/barrel_launcher.weapon.tres" id="4_w51ui"]
+[ext_resource type="Resource" uid="uid://bahsyu085r078" path="res://Entities/Weapons/BarrelLauncher/barrel_launcher.weapon.tres" id="4_w51ui"]
 [ext_resource type="Script" uid="uid://bhgfrxlfb80md" path="res://Entities/Components/CarPhysicsComponent.cs" id="5_physics"]
-[ext_resource type="Resource" uid="uid://e6v5w7bhtq46" path="res://Entities/Player/Weapons/ToothShooter/tooth_shooter.weapon.tres" id="5_slvv8"]
+[ext_resource type="Resource" uid="uid://e6v5w7bhtq46" path="res://Entities/Weapons/ToothShooter/tooth_shooter.weapon.tres" id="5_slvv8"]
 [ext_resource type="Script" uid="uid://be4lcbuabo0j1" path="res://Entities/Player/Components/PlayerAnimatorComponent.cs" id="6_animator"]
-[ext_resource type="Resource" uid="uid://vg0ra8xp0631" path="res://Entities/Player/Weapons/Mower/mower.weapon.tres" id="6_slvv8"]
+[ext_resource type="Resource" uid="uid://vg0ra8xp0631" path="res://Entities/Weapons/Mower/mower.weapon.tres" id="6_slvv8"]
 [ext_resource type="Script" uid="uid://k7hp4ufs8p3s" path="res://Entities/Player/Components/PlayerVFXComponent.cs" id="7_vfx"]
 [ext_resource type="Script" uid="uid://dg6cl2rbd23yw" path="res://Entities/Player/Components/TireMarks.cs" id="8_tiremarks"]
-[ext_resource type="Script" uid="uid://bw08170e62bu5" path="res://Entities/Player/Weapons/PlayerWeaponManager.cs" id="9_53w1c"]
+[ext_resource type="Script" uid="uid://bw08170e62bu5" path="res://Entities/Weapons/PlayerWeaponManager.cs" id="9_53w1c"]
 [ext_resource type="Script" uid="uid://dcodybfoa2fdw" path="res://Systems/StateMachine/StateMachine.cs" id="9_statemachine"]
 [ext_resource type="Script" uid="uid://cp61tjntayhkk" path="res://Entities/Player/States/IdleState.cs" id="10_idle"]
 [ext_resource type="Script" uid="uid://dky0gqx806rsi" path="res://Entities/Player/States/MovingState.cs" id="11_moving"]
@@ -28,7 +28,7 @@
 [ext_resource type="PackedScene" uid="uid://cq6rrc1io56ec" path="res://Entities/Components/shadow_decal.tscn" id="21_v7p16"]
 [ext_resource type="Script" uid="uid://7e1w2abt42wl" path="res://Entities/Player/Components/BoostComponent.cs" id="23_avsg8"]
 [ext_resource type="PackedScene" uid="uid://di7aaxxg3hhxy" path="res://Entities/Player/Components/FuelProgressBar/fuel_progress_bar.tscn" id="24_dv6dp"]
-[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Player/Weapons/WeaponSlot.cs" id="26_ui1ln"]
+[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Weapons/WeaponSlot.cs" id="26_ui1ln"]
 [ext_resource type="Resource" uid="uid://bk7lnanm36wnq" path="res://Entities/Player/Config/player.drift.tres" id="30_drift_config"]
 [ext_resource type="Resource" uid="uid://c4yxa6spimrlj" path="res://Entities/Player/Config/player.boost.tres" id="31_boost_config"]
 [ext_resource type="Resource" uid="uid://b38g0o32wdo1f" path="res://Entities/Player/Config/player.tire_marks.tres" id="32_tire_marks_config"]
@@ -251,7 +251,6 @@ size = Vector3(3, 13.014756, 3.0738525)
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=248601887]
 script = ExtResource("33_l3oqu")
-MaxHealth = 392
 metadata/_custom_type_script = "uid://dkqyr0dole0lp"
 
 [node name="HurtBox" type="Area3D" parent="Components" unique_id=335346406 node_paths=PackedStringArray("Owner")]
@@ -301,6 +300,7 @@ metadata/_custom_type_script = "uid://bw08170e62bu5"
 [node name="Slot 1" type="Node3D" parent="Visuals/Sockets/PlayerWeaponManager" unique_id=316542048]
 transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 1.516341, -0.909801)
 script = ExtResource("26_ui1ln")
+Enabled = false
 
 [node name="Slot 2" type="Node3D" parent="Visuals/Sockets/PlayerWeaponManager" unique_id=1488171962]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.025809, 2.157125)

@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using CarGame.Entities.Components.AimingSystem;
+using CarGame.Systems.Blackboards;
 using Godot;
 using Godot.Collections;
 
@@ -10,6 +11,8 @@ namespace CarGame.Entities.Player.Weapons;
 [GlobalClass]
 public partial class WeaponManager : Node3D
 {
+	[Export] public BlackboardComponent Blackboard;
+
 	[ExportToolButton("Generate weapon slots")]
 	public Callable GenerateSlotsButton => Callable.From(GenerateSlots);
 

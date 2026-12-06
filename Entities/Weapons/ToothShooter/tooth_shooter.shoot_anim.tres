@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ToothShooterAnimationConfig" format=3 uid="uid://cecny8mk5tpf0"]
 
-[ext_resource type="Script" uid="uid://boqqu53s3dk7v" path="res://Entities/Player/Weapons/ToothShooter/ToothShooterAnimationConfig.cs" id="1_anim"]
+[ext_resource type="Script" uid="uid://boqqu53s3dk7v" path="res://Entities/Weapons/ToothShooter/ToothShooterAnimationConfig.cs" id="1_anim"]
 
 [resource]
 script = ExtResource("1_anim")

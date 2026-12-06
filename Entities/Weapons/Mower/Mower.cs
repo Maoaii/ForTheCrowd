@@ -6,7 +6,16 @@ public partial class Mower : Area3D, IDamageProvider, IWeapon
 {
 	public BlackboardComponent Blackboard { get; private set; }
 	public MowerWeaponConfig WeaponConfig { get; private set; }
+
 	private bool _isEnabled = true;
+
+	public override void _Ready()
+	{
+		base._Ready();
+		CollisionMask = WeaponConfig.CollisionMask;
+		CollisionLayer = WeaponConfig.CollisionLayer;
+	}
+
 	public void Setup(WeaponConfig config, BlackboardComponent blackboard, bool enabled, WeaponSlot weaponMount)
 	{
 		WeaponConfig = config as MowerWeaponConfig;

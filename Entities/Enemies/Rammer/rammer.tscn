@@ -14,15 +14,15 @@
 [ext_resource type="QuadMesh" uid="uid://bwyevkeub83kw" path="res://Entities/Assets/dust_material_quad.tres" id="11_nsn2o"]
 [ext_resource type="PackedScene" uid="uid://cq6rrc1io56ec" path="res://Entities/Components/shadow_decal.tscn" id="12_mk1l4"]
 [ext_resource type="Script" uid="uid://b7ebpohlpxfto" path="res://Entities/Components/HurtBox.cs" id="13_gx7d8"]
-[ext_resource type="Script" uid="uid://d153dmc287hfj" path="res://Entities/Components/HitBox.cs" id="14_5qeq2"]
 [ext_resource type="Script" uid="uid://d0731pu7eg8ih" path="res://Entities/Enemies/Rammer/RammerAIInputComponent.cs" id="15_fvpbr"]
 [ext_resource type="Script" uid="uid://b061b0ftes16v" path="res://Entities/Enemies/EnemyWeaponManager.cs" id="15_kuuys"]
 [ext_resource type="Script" uid="uid://bnai5q2few736" path="res://Entities/Components/AimingSystem/ClosestTargetAutoAimer.cs" id="16_1n0m3"]
 [ext_resource type="Script" uid="uid://7e1w2abt42wl" path="res://Entities/Player/Components/BoostComponent.cs" id="16_2i38w"]
-[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Player/Weapons/WeaponSlot.cs" id="18_yoxsp"]
+[ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Weapons/WeaponSlot.cs" id="18_yoxsp"]
 [ext_resource type="PackedScene" uid="uid://p0li7py650uw" path="res://Entities/Components/blood_decal.tscn" id="19_tlhx2"]
 [ext_resource type="Material" uid="uid://dhkhaa1a4hudu" path="res://Entities/Assets/blood_material.tres" id="20_weak6"]
 [ext_resource type="Resource" uid="uid://cbe5wkvjunjdg" path="res://Entities/Enemies/Rammer/Configs/rammer.ai.tres" id="21_rmcfg"]
+[ext_resource type="Resource" uid="uid://vg0ra8xp0631" path="res://Entities/Weapons/Mower/mower.weapon.tres" id="21_uxpew"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_aw0s5"]
 albedo_color = Color(0, 0.8, 0.2, 1)
@@ -59,9 +59,6 @@ script = ExtResource("9_acnbi")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_fj547"]
 radius = 0.834
-
-[sub_resource type="SphereShape3D" id="SphereShape3D_xinby"]
-radius = 0.709
 
 [sub_resource type="Resource" id="Resource_vwckc"]
 script = ExtResource("16_1n0m3")
@@ -221,29 +218,15 @@ metadata/_custom_type_script = "uid://b7ebpohlpxfto"
 shape = SubResource("SphereShape3D_fj547")
 debug_color = Color(0.99826473, 0, 0.11424192, 0.41960785)
 
-[node name="HitBox" type="Area3D" parent="Components" unique_id=891333582]
-collision_layer = 32
-collision_mask = 2
-script = ExtResource("14_5qeq2")
-Damage = 1
-metadata/_custom_type_script = "uid://d153dmc287hfj"
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Components/HitBox" unique_id=1751324568]
-shape = SubResource("SphereShape3D_xinby")
-debug_color = Color(5.7756904e-07, 0.6480701, 0.20179415, 0.41960785)
-
-[node name="EnemyWeaponManager" type="Node3D" parent="." unique_id=1996647219]
+[node name="EnemyWeaponManager" type="Node3D" parent="." unique_id=1996647219 node_paths=PackedStringArray("Blackboard")]
 script = ExtResource("15_kuuys")
+Blackboard = NodePath("../Components/BlackboardComponent")
 AimingProvider = SubResource("Resource_vwckc")
-WeaponConfigs = []
+WeaponConfigs = [ExtResource("21_uxpew")]
 metadata/_custom_type_script = "uid://b061b0ftes16v"
 
 [node name="Slot 1" type="Node3D" parent="EnemyWeaponManager" unique_id=484420421]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.572, 0.938, 0)
-script = ExtResource("18_yoxsp")
-
-[node name="Slot 2" type="Node3D" parent="EnemyWeaponManager" unique_id=32231748]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0.572, 0.938, 0)
+transform = Transform3D(1.5336618, 0, 0, 0, 0.7425827, 0, 0, 0, 1, 0, -0.3807364, -1.0811948)
 script = ExtResource("18_yoxsp")
 
 [node name="BloodDecal" parent="." unique_id=621376739 instance=ExtResource("19_tlhx2")]

@@ -9,8 +9,6 @@ namespace CarGame.Entities.Player.Weapons;
 [GlobalClass]
 public partial class PlayerWeaponManager : WeaponManager
 {
-	[Export] public BlackboardComponent Blackboard;
-
 	public override void _Ready()
 	{
 		base._Ready();

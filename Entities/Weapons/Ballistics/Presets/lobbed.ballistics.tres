@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ArcBallistics" format=3 uid="uid://us0g272dsjva"]
 
-[ext_resource type="Script" uid="uid://dw071ceq1101m" path="res://Entities/Player/Weapons/Ballistics/ArcBallistics.cs" id="1_c6ces"]
+[ext_resource type="Script" uid="uid://dw071ceq1101m" path="res://Entities/Weapons/Ballistics/ArcBallistics.cs" id="1_c6ces"]
 
 [resource]
 script = ExtResource("1_c6ces")

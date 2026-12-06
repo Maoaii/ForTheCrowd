@@ -5,12 +5,12 @@
 [ext_resource type="Script" uid="uid://ck8glm8vh3if1" path="res://Entities/Components/AimingSystem/AimModifier.cs" id="3_tpe8h"]
 [ext_resource type="Script" uid="uid://u5qtyaqrn3dv" path="res://Entities/Components/AimingSystem/Modifiers/LeadTargetModifier.cs" id="4_wpsyy"]
 [ext_resource type="Script" uid="uid://dudjch0r857uj" path="res://Entities/Components/AimingSystem/Modifiers/SpreadModifier.cs" id="5_88pbp"]
-[ext_resource type="Script" uid="uid://bpvv2e7pts1uc" path="res://Entities/Player/Weapons/Ballistics/LinearBallistics.cs" id="6_sw3k0"]
-[ext_resource type="PackedScene" uid="uid://dsc75goyekxjs" path="res://Entities/Player/Weapons/ToothShooter/tooth_bullet.tscn" id="7_g6lj8"]
-[ext_resource type="Script" uid="uid://q8f12lil0xdo" path="res://Entities/Player/Weapons/BulletConfig.cs" id="8_l0chj"]
-[ext_resource type="Resource" uid="uid://cecny8mk5tpf0" path="res://Entities/Player/Weapons/ToothShooter/tooth_shooter.shoot_anim.tres" id="9_m6wdw"]
-[ext_resource type="PackedScene" uid="uid://drkrwjplhpn0h" path="res://Entities/Player/Weapons/ToothShooter/tooth_shooter.tscn" id="10_3haql"]
-[ext_resource type="Script" uid="uid://hflcgj2usade" path="res://Entities/Player/Weapons/ShooterWeaponConfig.cs" id="11_bjhmx"]
+[ext_resource type="Script" uid="uid://bpvv2e7pts1uc" path="res://Entities/Weapons/Ballistics/LinearBallistics.cs" id="6_sw3k0"]
+[ext_resource type="PackedScene" uid="uid://dsc75goyekxjs" path="res://Entities/Weapons/ToothShooter/tooth_bullet.tscn" id="7_g6lj8"]
+[ext_resource type="Script" uid="uid://q8f12lil0xdo" path="res://Entities/Weapons/BulletConfig.cs" id="8_l0chj"]
+[ext_resource type="Resource" uid="uid://cecny8mk5tpf0" path="res://Entities/Weapons/ToothShooter/tooth_shooter.shoot_anim.tres" id="9_m6wdw"]
+[ext_resource type="PackedScene" uid="uid://drkrwjplhpn0h" path="res://Entities/Weapons/ToothShooter/tooth_shooter.tscn" id="10_3haql"]
+[ext_resource type="Script" uid="uid://hflcgj2usade" path="res://Entities/Weapons/ShooterWeaponConfig.cs" id="11_bjhmx"]
 
 [sub_resource type="Resource" id="Resource_ng5e8"]
 script = ExtResource("2_n81co")

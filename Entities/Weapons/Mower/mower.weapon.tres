@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="MowerWeaponConfig" format=3 uid="uid://vg0ra8xp0631"]
+
+[ext_resource type="PackedScene" uid="uid://cpb16bmvny6u7" path="res://Entities/Weapons/Mower/Mower.tscn" id="1_vuqsc"]
+[ext_resource type="Script" uid="uid://bwqpr5av56axi" path="res://Entities/Weapons/Mower/MowerWeaponConfig.cs" id="2_n75r7"]
+
+[resource]
+script = ExtResource("2_n75r7")
+MinSpeed = 40.0
+Damage = 10
+CollisionLayer = 32
+CollisionMask = 2
+WeaponScene = ExtResource("1_vuqsc")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cpb16bmvny6u7"]
 
-[ext_resource type="Script" uid="uid://bkdiy85cocx6k" path="res://Entities/Player/Weapons/Mower/Mower.cs" id="1_1odsc"]
+[ext_resource type="Script" uid="uid://bkdiy85cocx6k" path="res://Entities/Weapons/Mower/Mower.cs" id="1_1odsc"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_hcohw"]
 size = Vector3(1.6748047, 0.6970215, 1.0192871)

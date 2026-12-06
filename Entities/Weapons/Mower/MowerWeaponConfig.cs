@@ -9,4 +9,7 @@ public partial class MowerWeaponConfig : WeaponConfig
 {
 	[Export] public float MinSpeed;
 	[Export] public int Damage;
+	[Export(PropertyHint.Layers3DPhysics)] public uint CollisionLayer { get; set; }
+	[Export(PropertyHint.Layers3DPhysics)] public uint CollisionMask { get; set; }
+
 }
