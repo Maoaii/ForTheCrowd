@@ -29,6 +29,7 @@
 [ext_resource type="Script" uid="uid://7e1w2abt42wl" path="res://Entities/Player/Components/BoostComponent.cs" id="23_avsg8"]
 [ext_resource type="PackedScene" uid="uid://di7aaxxg3hhxy" path="res://Entities/Player/Components/FuelProgressBar/fuel_progress_bar.tscn" id="24_dv6dp"]
 [ext_resource type="Script" uid="uid://ckwf18sigu0br" path="res://Entities/Weapons/WeaponSlot.cs" id="26_ui1ln"]
+[ext_resource type="Script" uid="uid://k252iskw7m3g" path="res://Entities/Components/HitComponents/HitEffects/FlashHitEffect.cs" id="27_53w1c"]
 [ext_resource type="Resource" uid="uid://bk7lnanm36wnq" path="res://Entities/Player/Config/player.drift.tres" id="30_drift_config"]
 [ext_resource type="Resource" uid="uid://c4yxa6spimrlj" path="res://Entities/Player/Config/player.boost.tres" id="31_boost_config"]
 [ext_resource type="Resource" uid="uid://b38g0o32wdo1f" path="res://Entities/Player/Config/player.tire_marks.tres" id="32_tire_marks_config"]
@@ -52,21 +53,21 @@ size = Vector3(1.4160156, 1.2879639, 1.8822632)
 material = SubResource("StandardMaterial3D_ppdlg")
 size = Vector3(1.4160156, 0.30203247, 0.32774353)
 
-[sub_resource type="ViewportTexture" id="ViewportTexture_l3oqu"]
+[sub_resource type="ViewportTexture" id="ViewportTexture_siu7b"]
 viewport_path = NodePath("SubViewport")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_53w1c"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0fwy"]
 resource_local_to_scene = true
 transparency = 2
 alpha_scissor_threshold = 0.5
 alpha_antialiasing_mode = 0
 shading_mode = 0
-albedo_texture = SubResource("ViewportTexture_l3oqu")
+albedo_texture = SubResource("ViewportTexture_siu7b")
 billboard_keep_scale = true
 
-[sub_resource type="QuadMesh" id="QuadMesh_siu7b"]
+[sub_resource type="QuadMesh" id="QuadMesh_fe32i"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_53w1c")
+material = SubResource("StandardMaterial3D_c0fwy")
 
 [sub_resource type="Resource" id="Resource_80ryp"]
 script = ExtResource("4_l3oqu")
@@ -251,14 +252,21 @@ size = Vector3(3, 13.014756, 3.0738525)
 
 [node name="HealthComponent" type="Node" parent="Components" unique_id=248601887]
 script = ExtResource("33_l3oqu")
+MaxHealth = 5
 metadata/_custom_type_script = "uid://dkqyr0dole0lp"
+
+[node name="FlashHitEffect" type="Node" parent="Components/HealthComponent" unique_id=1361469742 node_paths=PackedStringArray("_mesh")]
+script = ExtResource("27_53w1c")
+_mesh = NodePath("../../../Visuals/MeshInstance3D")
+FlashHitTime = 0.05
+metadata/_custom_type_script = "uid://k252iskw7m3g"
 
 [node name="HurtBox" type="Area3D" parent="Components" unique_id=335346406 node_paths=PackedStringArray("Owner")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.7369946)
 collision_layer = 2
 collision_mask = 52
 script = ExtResource("33_slvv8")
-InvincibleTimeMs = 200.0
+InvincibleTimeMs = 400.0
 Owner = NodePath("../..")
 metadata/_custom_type_script = "uid://b7ebpohlpxfto"
 
@@ -287,7 +295,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24476929, -0.7499237)
 [node name="FuelProgressBar" parent="Visuals/Sockets" unique_id=695472194 node_paths=PackedStringArray("_blackboard") instance=ExtResource("24_dv6dp")]
 transform = Transform3D(2.208307, 0, 0, 0, 1.8419878, 0, 0, 0, 1, 0, 1.0273352, 2.45)
 cast_shadow = 0
-mesh = SubResource("QuadMesh_siu7b")
+mesh = SubResource("QuadMesh_fe32i")
 _blackboard = NodePath("../../../Components/BlackboardComponent")
 
 [node name="PlayerWeaponManager" type="Node3D" parent="Visuals/Sockets" unique_id=1125632965 node_paths=PackedStringArray("Blackboard")]

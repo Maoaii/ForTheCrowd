@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://br3pmwa6x1iwn" path="res://Entities/Enemies/Walker/Walker.cs" id="1_0piso"]
 [ext_resource type="Script" uid="uid://dkqyr0dole0lp" path="res://Entities/Components/HealthComponent.cs" id="2_6v5tk"]
 [ext_resource type="Script" uid="uid://b7ebpohlpxfto" path="res://Entities/Components/HurtBox.cs" id="3_5xvs7"]
-[ext_resource type="Script" uid="uid://d153dmc287hfj" path="res://Entities/Components/HitBox.cs" id="4_bhqgr"]
+[ext_resource type="Script" uid="uid://d153dmc287hfj" path="res://Entities/Components/HitComponents/HitBox.cs" id="4_bhqgr"]
 [ext_resource type="Material" uid="uid://dhkhaa1a4hudu" path="res://Entities/Assets/blood_material.tres" id="5_gixyv"]
 [ext_resource type="PackedScene" uid="uid://p0li7py650uw" path="res://Entities/Components/blood_decal.tscn" id="6_1t2e5"]
 [ext_resource type="PackedScene" uid="uid://cq6rrc1io56ec" path="res://Entities/Components/shadow_decal.tscn" id="7_bk0l2"]

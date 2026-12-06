@@ -6,7 +6,7 @@
 [resource]
 script = ExtResource("2_n75r7")
 MinSpeed = 40.0
-Damage = 10
+Damage = 1
 CollisionLayer = 32
 CollisionMask = 2
 WeaponScene = ExtResource("1_vuqsc")

@@ -13,6 +13,7 @@ public partial class HealthComponent : Node
 	[Export] public int MaxHealth = 1;
 
 	private int _currentHealth;
+
 	public override void _Ready()
 	{
 		_currentHealth = MaxHealth;

@@ -13,6 +13,7 @@
 [ext_resource type="Material" uid="uid://5i3olf4x6yqd" path="res://Entities/Player/Assets/landing_dust_particles.tres" id="10_t480q"]
 [ext_resource type="QuadMesh" uid="uid://bwyevkeub83kw" path="res://Entities/Assets/dust_material_quad.tres" id="11_nsn2o"]
 [ext_resource type="PackedScene" uid="uid://cq6rrc1io56ec" path="res://Entities/Components/shadow_decal.tscn" id="12_mk1l4"]
+[ext_resource type="Script" uid="uid://k252iskw7m3g" path="res://Entities/Components/HitComponents/HitEffects/FlashHitEffect.cs" id="12_uxpew"]
 [ext_resource type="Script" uid="uid://b7ebpohlpxfto" path="res://Entities/Components/HurtBox.cs" id="13_gx7d8"]
 [ext_resource type="Script" uid="uid://d0731pu7eg8ih" path="res://Entities/Enemies/Rammer/RammerAIInputComponent.cs" id="15_fvpbr"]
 [ext_resource type="Script" uid="uid://b061b0ftes16v" path="res://Entities/Enemies/EnemyWeaponManager.cs" id="15_kuuys"]
@@ -134,6 +135,12 @@ DriftDustRR = NodePath("../VFX/DriftDustRR")
 script = ExtResource("7_ju1g3")
 MaxHealth = 700
 metadata/_custom_type_script = "uid://dkqyr0dole0lp"
+
+[node name="FlashHitEffect" type="Node" parent="Components/HealthComponent" unique_id=657890088 node_paths=PackedStringArray("_mesh")]
+script = ExtResource("12_uxpew")
+_mesh = NodePath("../../../MeshInstance3D")
+FlashHitTime = 0.05
+metadata/_custom_type_script = "uid://k252iskw7m3g"
 
 [node name="TireMarks" type="Node3D" parent="Components" unique_id=1937758910]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5912218, -0.9973613)
