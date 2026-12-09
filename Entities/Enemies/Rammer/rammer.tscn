@@ -80,6 +80,7 @@ scale_max = 0.59999996
 material = ExtResource("20_weak6")
 
 [node name="Rammer" type="CharacterBody3D" unique_id=1772573999 node_paths=PackedStringArray("HealthComponent", "HurtBox", "_bloodParticles", "_bloodDecal")]
+collision_layer = 0
 script = ExtResource("1_2i38w")
 HealthComponent = NodePath("Components/HealthComponent")
 HurtBox = NodePath("Components/HurtBox")

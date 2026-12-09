@@ -78,6 +78,7 @@ scale_max = 0.59999996
 material = ExtResource("29_qssi7")
 
 [node name="Broadsider" type="CharacterBody3D" unique_id=1191236731 node_paths=PackedStringArray("HealthComponent", "HurtBox", "_bloodParticles", "_bloodDecal")]
+collision_layer = 0
 velocity = Vector3(0, -1719.2112, 0)
 script = ExtResource("1_s6vmy")
 HealthComponent = NodePath("Components/HealthComponent")
