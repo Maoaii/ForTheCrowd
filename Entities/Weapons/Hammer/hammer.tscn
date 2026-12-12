@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://8f1qjk6rex4v"]
+
+[ext_resource type="Script" uid="uid://co3suk46monh8" path="res://Entities/Weapons/Hammer/Hammer.cs" id="1_pw42l"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pw42l"]
+size = Vector3(0.63, 7.154175, 0.526)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ja7ry"]
+size = Vector3(3.328125, 3.2302246, 3.8720703)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pw42l"]
+size = Vector3(0.615, 5, 0.513)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pw42l"]
+top_radius = 1.5014648
+bottom_radius = 1.5014648
+height = 3.2695313
+
+[node name="Hammer" type="Area3D" unique_id=1909650401 node_paths=PackedStringArray("ImpactPoint")]
+monitoring = false
+monitorable = false
+script = ExtResource("1_pw42l")
+ImpactPoint = NodePath("ImpactPoint")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1522956599]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.647862, 0)
+shape = SubResource("BoxShape3D_pw42l")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="." unique_id=1027936971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6.0033636, 0)
+shape = SubResource("BoxShape3D_ja7ry")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=967588468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.6062737, 0)
+mesh = SubResource("BoxMesh_pw42l")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MeshInstance3D" unique_id=2126397307]
+transform = Transform3D(1, 0, 0, 0, -4.3711392e-08, -1, 0, 1, -4.371139e-08, 0, 3.277629, 0)
+mesh = SubResource("CylinderMesh_pw42l")
+
+[node name="ImpactPoint" type="Marker3D" parent="." unique_id=1340227815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.7087135, 1)

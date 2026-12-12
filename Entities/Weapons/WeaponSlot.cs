@@ -52,9 +52,13 @@ public partial class WeaponSlot : Node3D
 	{
 		if (!Enabled)
 			return false;
-		if (_weapon is not ShooterWeaponBase shooter)
-			return false;
 
-		return shooter.TryActivate(targetInfo, ownerVelocity);
+		if (_weapon is Hammer hammer)
+			return hammer.TryActivate(targetInfo);
+
+		if (_weapon is ShooterWeaponBase shooter)
+			return shooter.TryActivate(targetInfo, ownerVelocity);
+
+		return false;
 	}
 }

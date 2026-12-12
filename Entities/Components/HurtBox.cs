@@ -34,6 +34,6 @@ public partial class HurtBox : Area3D, IVelocityHolder
 
 	public Vector3 GetVelocity()
 	{
-		return Owner.Velocity;
+		return Owner?.Velocity ?? Vector3.Zero;
 	}
 }

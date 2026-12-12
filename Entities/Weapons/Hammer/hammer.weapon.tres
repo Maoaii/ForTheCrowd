@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="HammerWeaponConfig" format=3 uid="uid://72erl8265ct0"]
+
+[ext_resource type="PackedScene" uid="uid://8f1qjk6rex4v" path="res://Entities/Weapons/Hammer/hammer.tscn" id="1_ci6f8"]
+[ext_resource type="Script" uid="uid://evym8eoevg3i" path="res://Entities/Weapons/Hammer/HammerWeaponConfig.cs" id="1_xroh7"]
+
+[resource]
+script = ExtResource("1_xroh7")
+AttackRange = 8.51
+Damage = 5
+Cooldown = 2.0
+CollisionLayer = 8
+CollisionMask = 4
+WindUpAngle = 20.0
+WeaponScene = ExtResource("1_ci6f8")
+metadata/_custom_type_script = "uid://evym8eoevg3i"

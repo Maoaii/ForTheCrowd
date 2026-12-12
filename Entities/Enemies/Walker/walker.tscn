@@ -98,7 +98,6 @@ surface_material_override/0 = SubResource("StandardMaterial3D_zmb")
 
 [node name="HealthComponent" type="Node" parent="." unique_id=30456630]
 script = ExtResource("2_6v5tk")
-MaxHealth = 1000000
 metadata/_custom_type_script = "uid://dkqyr0dole0lp"
 
 [node name="HurtBox" type="Area3D" parent="." unique_id=1560796277 node_paths=PackedStringArray("Owner")]

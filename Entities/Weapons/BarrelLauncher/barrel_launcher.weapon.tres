@@ -1,8 +1,6 @@
-[gd_resource type="Resource" script_class="ShooterWeaponConfig" format=3 uid="uid://bahsyu085r078"]
+[gd_resource type="Resource" format=3 uid="uid://bahsyu085r078"]
 
-[ext_resource type="Script" uid="uid://b3k72v0qjn8qf" path="res://Entities/Components/AimingSystem/AimConstraint.cs" id="1_7hsyp"]
 [ext_resource type="Resource" uid="uid://dhpmeeyws6jud" path="res://Entities/Weapons/BarrelLauncher/barrel.bullet.tres" id="1_cion2"]
-[ext_resource type="Script" uid="uid://ck8glm8vh3if1" path="res://Entities/Components/AimingSystem/AimModifier.cs" id="1_p81to"]
 [ext_resource type="Script" uid="uid://cl8p067iqbaee" path="res://Entities/Components/AimingSystem/Constraints/WeaponRotationConstraint.cs" id="2_d6350"]
 [ext_resource type="Script" uid="uid://hflcgj2usade" path="res://Entities/Weapons/ShooterWeaponConfig.cs" id="2_ua8ph"]
 [ext_resource type="PackedScene" uid="uid://cynej27r3h80u" path="res://Entities/Weapons/BarrelLauncher/barrel_launcher.tscn" id="3_scene"]
@@ -32,8 +30,8 @@ metadata/_custom_type_script = "uid://1yotda4d43q"
 script = ExtResource("2_ua8ph")
 Cooldown = 2.0
 BulletConfig = ExtResource("1_cion2")
-AimModifiers = Array[ExtResource("1_p81to")]([SubResource("Resource_oifwt"), SubResource("Resource_lkxie")])
-AimConstraints = Array[ExtResource("1_7hsyp")]([SubResource("Resource_up2x3")])
+AimModifiers = [SubResource("Resource_oifwt"), SubResource("Resource_lkxie")]
+AimConstraints = [SubResource("Resource_up2x3")]
 WeaponScene = ExtResource("3_scene")
 ShootAnimationConfig = SubResource("Resource_aw548")
 metadata/_custom_type_script = "uid://cidioslow8fcp"
