@@ -1,6 +1,5 @@
 using System;
 using CarGame.Entities.Components.AimingSystem;
-using CarGame.Systems.Blackboards;
 using Godot;
 
 namespace CarGame.Entities.Player.Weapons;
@@ -9,6 +8,8 @@ namespace CarGame.Entities.Player.Weapons;
 [GlobalClass]
 public partial class PlayerWeaponManager : WeaponManager
 {
+	private int currentlySelectedWeaponSlot = 0;
+
 	public override void _Ready()
 	{
 		base._Ready();
@@ -23,13 +24,21 @@ public partial class PlayerWeaponManager : WeaponManager
 
 		base._PhysicsProcess(delta);
 
-		foreach (WeaponSlot weaponSlot in _slots)
-		{
-			if (!AimingProvider.TryGetTarget(weaponSlot, out TargetInfo target))
-				continue;
+		if (Blackboard.Input.WantsToggleSelectedWeapon)
+			ToggleSelectedWeapon();
+	}
 
-			weaponSlot.TryActivate(target, Blackboard.Kinematics.Velocity);
-		}
+	public void FireWeapon()
+	{
+		WeaponSlot weaponSlot = _slots[currentlySelectedWeaponSlot];
+
+		AimingProvider.TryGetTarget(weaponSlot, out TargetInfo target);
+		weaponSlot.TryActivate(target, Blackboard.Kinematics.Velocity);
+	}
+
+	public void ToggleSelectedWeapon()
+	{
+		currentlySelectedWeaponSlot = Mathf.PosMod(currentlySelectedWeaponSlot + 1, 2);
 	}
 
 	public void SetWeapon(int slot, WeaponConfig config)
